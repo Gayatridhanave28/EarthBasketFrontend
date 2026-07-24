@@ -15,7 +15,7 @@ export default function ManageOrders() {
     setLoading(true);
 
     axios
-      .get("http://localhost:9008/api/orders/all")
+      .get("https://earthbasket-eco-friendly-e-commerce-ikz3.onrender.com/api/orders/all")
       .then((response) => {
         setOrders(response.data);
       })
@@ -29,7 +29,7 @@ export default function ManageOrders() {
 
   const updateStatus = (id, status) => {
     axios
-      .put(`http://localhost:9008/api/orders/status/${id}?status=${status}`)
+      .put(`https://earthbasket-eco-friendly-e-commerce-ikz3.onrender.com/api/orders/status/${id}?status=${status}`)
       .then(() => {
         loadOrders();
       })
