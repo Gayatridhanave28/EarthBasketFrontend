@@ -1,0 +1,232 @@
+.admin-profile-main {
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial,
+        sans-serif;
+    background: #faf7f0;
+    padding: 2rem 2.25rem 3.5rem;
+    margin-left: 260px; /* match sidebar width */
+    animation: fadeUp 0.4s ease both;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.admin-profile-main * {
+    box-sizing: border-box;
+}
+
+.admin-profile-header {
+    margin-bottom: 1.75rem;
+    text-align: center;
+}
+
+.admin-profile-header h1 {
+    margin: 0 0 0.3rem;
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: #203327;
+}
+
+.admin-profile-header p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #8ca891;
+}
+
+/* ---------- Card ---------- */
+
+.admin-profile-card {
+    background: #fff;
+    border: 1px solid #ddd5c2;
+    border-radius: 14px;
+    padding: 2.25rem 2rem;
+    max-width: 460px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeUp 0.45s ease both;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.admin-profile-card:hover {
+    box-shadow: 0 14px 26px -18px rgba(47, 75, 60, 0.35);
+    border-color: #8ca891;
+}
+
+.profile-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #88d5af;
+    color: #203327;
+    display: grid;
+    place-items: center;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    animation: popIn 0.35s ease both;
+    transition: transform 0.2s ease;
+}
+
+.profile-avatar:hover {
+    transform: scale(1.06) rotate(-4deg);
+}
+
+/* ---------- Form ---------- */
+
+.admin-profile-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    text-align: left;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #8ca891;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.form-group input {
+    padding: 0.7rem 0.85rem;
+    border: 1px solid #ddd5c2;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: #1f2a1f;
+    background: #faf7f0;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #2f4b3c;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(47, 75, 60, 0.12);
+}
+
+/* ---------- Buttons ---------- */
+
+.button-group {
+    display: flex;
+    margin-top: 0.5rem;
+}
+
+.save-btn {
+    flex: 1;
+    padding: 0.7rem 1rem;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    background: #2f4b3c;
+    color: #fff;
+    transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.save-btn:hover:not(:disabled) {
+    background: #203327;
+    box-shadow: 0 8px 16px -8px rgba(47, 75, 60, 0.5);
+}
+
+.save-btn:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.save-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ---------- Skeleton ---------- */
+
+.form-skeleton {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.skeleton-line {
+    height: 42px;
+    border-radius: 8px;
+    background: linear-gradient(
+        90deg,
+        #f0ece1 25%,
+        #e6e0d1 37%,
+        #f0ece1 63%
+    );
+    background-size: 400% 100%;
+    animation: shimmer 1.4s ease infinite;
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: 100% 0;
+    }
+    100% {
+        background-position: -100% 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-profile-main,
+    .admin-profile-card,
+    .profile-avatar,
+    .skeleton-line {
+        animation: none !important;
+    }
+    .admin-profile-card,
+    .profile-avatar,
+    .form-group input,
+    .save-btn {
+        transition: none !important;
+    }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 880px) {
+    .admin-profile-main {
+        margin-left: 0;
+        padding: 1.5rem 1.25rem 3rem;
+    }
+
+    .admin-profile-card {
+        max-width: 100%;
+    }
+}

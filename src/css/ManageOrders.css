@@ -1,0 +1,278 @@
+:root {
+  --sidebar-width: 250px;
+  --primary: #4caf50;
+  --primary-dark: #388e3c;
+  --danger: #e53935;
+  --danger-dark: #c62828;
+  --bg: #f4f7f5;
+  --card-bg: #ffffff;
+  --text-dark: #1b2a1f;
+  --text-muted: #6b7d70;
+  --border: #e6ece7;
+
+  --pending: #f39c12;
+  --shipped: #2196f3;
+  --delivered: #4caf50;
+  --cancelled: #e53935;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ---------- Layout ---------- */
+.manage-orders {
+  margin-left: var(--sidebar-width);
+  min-height: 100vh;
+  background: var(--bg);
+  padding: 30px 40px 60px;
+  overflow-y: auto;
+  animation: fadeSlideUp 0.4s ease;
+}
+
+.heading {
+  margin-bottom: 24px;
+}
+
+.heading h1 {
+  font-size: 26px;
+  color: var(--text-dark);
+}
+
+/* ---------- Table wrapper ---------- */
+.table-wrapper {
+  background: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  overflow-x: auto;
+  animation: fadeIn 0.5s ease 0.1s both;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+}
+
+thead {
+  background: #eef4ef;
+}
+
+th {
+  text-align: left;
+  padding: 14px 16px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+td {
+  padding: 14px 16px;
+  border-top: 1px solid var(--border);
+  color: var(--text-dark);
+  font-size: 14px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+tbody tr {
+  opacity: 0;
+  animation: fadeSlideUp 0.4s ease forwards;
+  transition: background 0.2s ease;
+}
+
+tbody tr:hover {
+  background: #f8fbf8;
+}
+
+/* ---------- Status badges ---------- */
+.status-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.status-pending {
+  background: var(--pending);
+}
+
+.status-shipped {
+  background: var(--shipped);
+}
+
+.status-delivered {
+  background: var(--delivered);
+}
+
+.status-cancelled {
+  background: var(--cancelled);
+}
+
+/* ---------- Select ---------- */
+select {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text-dark);
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+select:hover,
+select:focus {
+  border-color: var(--primary);
+  outline: none;
+}
+
+/* ---------- Delete button ---------- */
+.delete-btn {
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  background: #fdecea;
+  color: var(--danger-dark);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.delete-btn:hover {
+  background: var(--danger);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* ---------- Skeleton loading ---------- */
+.skeleton-row td {
+  border-top: 1px solid var(--border);
+  padding: 12px 16px;
+}
+
+.skeleton-bar {
+  height: 20px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #eef2ee 25%, #e3e9e3 37%, #eef2ee 63%);
+  background-size: 400% 100%;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+/* ---------- Empty state ---------- */
+.empty-state {
+  background: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  padding: 60px 20px;
+  text-align: center;
+  color: var(--text-muted);
+  animation: fadeIn 0.5s ease;
+}
+
+.empty-state svg {
+  font-size: 40px;
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+
+.empty-state p {
+  font-size: 15px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .manage-orders {
+    margin-left: 0;
+    padding: 20px 16px 50px;
+  }
+
+  .heading h1 {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 600px) {
+  table {
+    min-width: 0;
+  }
+
+  thead {
+    display: none;
+  }
+
+  tbody tr {
+    display: block;
+    background: var(--card-bg);
+    border-radius: 10px;
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+  }
+
+  td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-top: none;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 4px;
+    font-size: 13px;
+    white-space: normal;
+  }
+
+  td:last-child {
+    border-bottom: none;
+  }
+
+  td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 12px;
+    text-transform: uppercase;
+  }
+
+  .table-wrapper {
+    background: transparent;
+    box-shadow: none;
+    overflow-x: visible;
+  }
+}

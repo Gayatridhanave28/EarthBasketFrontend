@@ -1,0 +1,251 @@
+.hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding: 90px 60px;
+    min-height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(180deg, #f4fbf1 0%, #e8f6e3 100%);
+}
+
+/* ---------- LEFT ---------- */
+.hero-left {
+    flex: 1 1 480px;
+    max-width: 560px;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 0.9s ease forwards;
+}
+
+.hero-tag {
+    display: inline-block;
+    padding: 8px 16px;
+    background: #e2f5da;
+    color: #2f7a3c;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 999px;
+    margin-bottom: 20px;
+}
+
+.hero-left h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    font-weight: 800;
+    color: #1c2b1e;
+    margin-bottom: 20px;
+}
+
+.hero-left p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #4b5c4d;
+    margin-bottom: 32px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.shop-bttn,
+.learn-bttn {
+    display: inline-block;
+    padding: 14px 30px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.shop-bttn {
+    background: #2f7a3c;
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(47, 122, 60, 0.25);
+}
+
+.shop-bttn:hover {
+    transform: translateY(-3px) scale(1.03);
+    background: #276332;
+    box-shadow: 0 12px 26px rgba(47, 122, 60, 0.35);
+}
+
+.learn-bttn {
+    background: transparent;
+    color: #2f7a3c;
+    border: 2px solid #2f7a3c;
+}
+
+.learn-bttn:hover {
+    transform: translateY(-3px) scale(1.03);
+    background: #2f7a3c;
+    color: #fff;
+}
+
+/* ---------- RIGHT / SCENE ---------- */
+.hero-right {
+    flex: 1 1 420px;
+    display: flex;
+    justify-content: center;
+}
+
+.plant-scene {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    height: 420px;
+}
+
+/* Sun */
+.sun-wrapper {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    width: 110px;
+    height: 110px;
+}
+
+.sun-glow {
+    position: absolute;
+    inset: -30px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 214, 92, 0.55) 0%, rgba(255, 214, 92, 0) 70%);
+    animation: pulseGlow 3.5s ease-in-out infinite;
+}
+
+.sun {
+    width: 100%;
+    height: 100%;
+    animation: spinSlow 20s linear infinite;
+}
+
+.sun-core {
+    fill: #ffcf4d;
+}
+
+.sun-ray {
+    stroke: #ffcf4d;
+    stroke-width: 4;
+    stroke-linecap: round;
+}
+
+/* Plant */
+.plant-wrapper {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 260px;
+    height: 300px;
+}
+
+.plant-svg {
+    width: 100%;
+    height: 100%;
+}
+
+.stem {
+    stroke: #3f8f4d;
+    stroke-width: 6;
+    stroke-linecap: round;
+    transition: y2 0.15s linear;
+}
+.leaf path {
+    fill: #4caf5e;
+    transform-origin: 0 0;
+}
+
+.leaf-left {
+    animation: swayLeft 3.2s ease-in-out infinite;
+    transform-origin: 0 0;
+}
+
+.leaf-right {
+    animation: swayRight 3.6s ease-in-out infinite;
+    transform-origin: 0 0;
+}
+
+.flower {
+    transition: transform 0.15s linear, opacity 0.4s ease;
+}
+
+.petal {
+    fill: #ff8fa3;
+}
+
+.flower-center {
+    fill: #ffcf4d;
+}
+
+.pot {
+    fill: #c9722f;
+}
+
+.pot-rim {
+    fill: #a85a24;
+}
+
+.ground-shadow {
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140px;
+    height: 18px;
+    background: radial-gradient(ellipse, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0) 70%);
+    border-radius: 50%;
+}
+
+/* ---------- ANIMATIONS ---------- */
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulseGlow {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.15); opacity: 1; }
+}
+
+@keyframes spinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes swayLeft {
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+}
+
+@keyframes swayRight {
+    0%, 100% { transform: rotate(4deg); }
+    50% { transform: rotate(-4deg); }
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 60px 24px;
+    }
+
+    .hero-left h1 {
+        font-size: 34px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .plant-scene {
+        height: 320px;
+    }
+}

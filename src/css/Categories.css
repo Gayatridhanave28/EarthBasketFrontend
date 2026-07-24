@@ -1,0 +1,86 @@
+.categories {
+
+    width: 100%;
+
+    padding: 80px 8%;
+
+    background: #F8FFF9;
+
+    text-align: center;
+}
+
+.categories h2 {
+
+    font-size: 40px;
+
+    color: #2E8B57;
+
+    margin-bottom: 15px;
+
+    font-family: "Work Sans", sans-serif;
+}
+
+.categories p {
+
+    color: #666;
+
+    font-size: 18px;
+
+    margin-bottom: 50px;
+}
+
+.category-container {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+
+    gap: 30px;
+}
+
+.category-card {
+
+    padding: 40px 20px;
+
+    border-radius: 20px;
+
+    text-decoration: none;
+
+    color: #333;
+
+    transition: .4s;
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .08);
+
+    font-family: "Work Sans", sans-serif;
+}
+
+.category-card:hover {
+
+    transform: translateY(-12px);
+
+    box-shadow: 0 20px 35px rgba(0, 0, 0, .18);
+}
+
+.category-icon {
+
+    font-size: 55px;
+
+    color: #2E8B57;
+
+    margin-bottom: 20px;
+
+    transition: .4s;
+}
+
+.category-card:hover .category-icon {
+
+    transform: scale(1.2) rotate(10deg);
+}
+
+.category-card h3 {
+
+    font-size: 22px;
+
+    font-weight: 600;
+}

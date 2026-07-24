@@ -1,0 +1,137 @@
+.why-choose {
+    padding: 100px 60px;
+    background: #fbfdf9;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* ---------- TITLE ---------- */
+.section-title {
+    max-width: 620px;
+    margin: 0 auto 60px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.why-choose.in-view .section-title {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.section-title h2 {
+    font-size: 36px;
+    font-weight: 800;
+    color: #1c2b1e;
+    margin-bottom: 16px;
+}
+
+.section-title p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #5a6b5c;
+}
+
+/* ---------- CARDS GRID ---------- */
+.why-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.why-card {
+    position: relative;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 40px 26px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    opacity: 0;
+    transform: translateY(50px) scale(0.95);
+    transition: opacity 0.7s ease, transform 0.7s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.why-card.card-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.why-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 18px 40px rgba(47, 122, 60, 0.18);
+}
+
+/* Glow sweep on hover */
+.card-glow {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(47, 122, 60, 0.08) 0%, rgba(47, 122, 60, 0) 60%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+.why-card:hover .card-glow {
+    opacity: 1;
+}
+
+/* ---------- ICON ---------- */
+.icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e2f5da;
+    color: #2f7a3c;
+    border-radius: 50%;
+    font-size: 28px;
+    transition: transform 0.5s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.why-card:hover .icon {
+    transform: rotate(360deg) scale(1.1);
+    background: #2f7a3c;
+    color: #ffffff;
+}
+
+/* ---------- TEXT ---------- */
+.why-card h3 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #1c2b1e;
+    margin-bottom: 12px;
+    transition: color 0.3s ease;
+}
+
+.why-card:hover h3 {
+    color: #2f7a3c;
+}
+
+.why-card p {
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: #5a6b5c;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+    .why-choose {
+        padding: 70px 24px;
+    }
+
+    .section-title h2 {
+        font-size: 28px;
+    }
+
+    .why-container {
+        grid-template-columns: 1fr;
+    }
+}

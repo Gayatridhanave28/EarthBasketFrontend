@@ -1,0 +1,178 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+.register-container{
+
+    min-height:90vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:linear-gradient(to right,#eefcf2,#f8fff8);
+
+    padding:40px;
+}
+
+.register-card{
+
+    width:460px;
+
+    background:white;
+
+    padding:45px;
+
+    border-radius:20px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.12);
+
+    animation:fadeIn .6s ease;
+}
+
+.register-card h1{
+
+    color:#2E8B57;
+
+    text-align:center;
+
+    margin-bottom:10px;
+
+    font-size:40px;
+
+    font-family: "Work Sans", sans-serif;
+    
+}
+
+.register-card p{
+
+    text-align:center;
+
+    color:#666;
+
+    margin-bottom:30px;
+
+    font-family: "Work Sans", sans-serif;
+}
+
+.register-card label{
+
+    display:block;
+
+    margin-top:18px;
+
+    margin-bottom:8px;
+
+    color:#2E8B57;
+
+    font-weight:600;
+
+    font-family: "Work Sans", sans-serif;
+}
+
+.register-card input{
+
+    width:100%;
+
+    padding:15px;
+
+    border:2px solid #bfe5c8;
+
+    border-radius:12px;
+
+    outline:none;
+
+    font-size:16px;
+
+    transition:.3s;
+
+    font-family: "Work Sans", sans-serif;
+}
+
+.register-card input:focus{
+
+    border-color:#2E8B57;
+
+    box-shadow:0 0 8px rgba(46,139,87,.25);
+}
+
+.register-card button{
+
+    width:100%;
+
+    margin-top:30px;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#2E8B57;
+
+    font-family: "Work Sans", sans-serif;
+
+    color:white;
+
+    font-size:20px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.register-card button:hover{
+
+    background:#236a44;
+
+    transform:translateY(-2px);
+}
+
+.login-text{
+
+    margin-top:25px;
+
+    text-align:center;
+}
+
+.login-text a{
+
+    text-decoration:none;
+
+    color:#2E8B57;
+
+    font-weight:600;
+
+    margin-left:5px;
+}
+
+.login-text a:hover{
+
+    text-decoration:underline;
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
