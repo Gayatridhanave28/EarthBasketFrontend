@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-import "./css/variables.css";
+
 
 import './App.css'
 import Home from './guest/Home'
