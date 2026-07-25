@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   FaLeaf,
@@ -7,7 +7,9 @@ import {
   FaUserCircle,
   FaBoxOpen,
   FaSignOutAlt,
-  FaSearch
+  FaSearch,
+  FaBars,
+  FaTimes
 } from "react-icons/fa";
 
 import "../css/UserNavbar.css";
@@ -15,11 +17,15 @@ import "../css/UserNavbar.css";
 export default function UserNavbar() {
 
   const navigate = useNavigate();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const closeMenu = () => setMenuOpen(false);
 
   const Logout = () => {
     localStorage.removeItem("user");
     navigate("/login");
   };
+
   return (
     <nav className="user-navbar">
 
@@ -29,61 +35,56 @@ export default function UserNavbar() {
         <span>EarthBasket </span>
       </div>
 
-      {/* Navigation */}
-      <ul className="user-links">
+      <button
+        className="hamburger-btn"
+        onClick={() => setMenuOpen(!menuOpen)}
+        aria-label="Toggle menu"
+      >
+        {menuOpen ? <FaTimes /> : <FaBars />}
+      </button>
 
-        <li>
-          <Link to="/user/home">Home</Link>
-        </li>
+      <div className={`user-nav-collapse ${menuOpen ? "open" : ""}`}>
 
-        <li>
-          <Link to="/user/products">Products</Link>
-        </li>
+        <ul className="user-links">
+          <li>
+            <Link to="/user/home" onClick={closeMenu}>Home</Link>
+          </li>
+          <li>
+            <Link to="/user/products" onClick={closeMenu}>Products</Link>
+          </li>
+          <li>
+            <Link to="/user/wishlist" onClick={closeMenu}>
+              <FaHeart /> Wishlist
+            </Link>
+          </li>
+          <li>
+            <Link to="/user/cart" onClick={closeMenu}>
+              <FaShoppingCart /> Cart
+            </Link>
+          </li>
+          <li>
+            <Link to="/user/orders" onClick={closeMenu}>
+              <FaBoxOpen /> Orders
+            </Link>
+          </li>
+        </ul>
 
-        <li>
-          <Link to="/user/wishlist">
-            <FaHeart /> Wishlist
+        <div className="user-search">
+          <FaSearch className="search-icon" />
+          <input type="text" placeholder="Search eco products..." />
+        </div>
+
+        <div className="user-right">
+          <Link to="/user/profile" className="profiile-btn" onClick={closeMenu}>
+            <FaUserCircle />
+            Profile
           </Link>
-        </li>
 
-        <li>
-          <Link to="/user/cart">
-            <FaShoppingCart /> Cart
-          </Link>
-        </li>
-
-        <li>
-          <Link to="/user/orders">
-            <FaBoxOpen /> Orders
-          </Link>
-        </li>
-
-      </ul>
-
-      {/* Search */}
-      <div className="user-search">
-
-        <FaSearch className="search-icon" />
-
-        <input
-          type="text"
-          placeholder="Search eco products..."
-        />
-
-      </div>
-
-      {/* Right Side */}
-      <div className="user-right">
-
-        <Link to="/user/profile" className="profiile-btn">
-          <FaUserCircle />
-          Profile
-        </Link>
-
-        <button className="logoout-btn" onClick={Logout}>
-          <FaSignOutAlt />
-          Logout
-        </button>
+          <button className="logoout-btn" onClick={() => { Logout(); closeMenu(); }}>
+            <FaSignOutAlt />
+            Logout
+          </button>
+        </div>
 
       </div>
 
