@@ -85,8 +85,8 @@ export default function UserProductDetails() {
 
         try {
             await axios.post("https://earthbasket-eco-friendly-e-commerce-ikz3.onrender.com/api/reviews/add", {
-                user: { userId: user.userId },
-                product: { productId: product.productId },
+                userId: user.userId,
+                productId: product.productId,
                 rating: review.rating,
                 comment: review.comment,
             });
