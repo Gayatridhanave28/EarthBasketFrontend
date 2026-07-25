@@ -46,6 +46,12 @@ body {
     transform: rotate(-20deg) scale(1.2);
 }
 
+.nav-collapse {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
 .nav-links {
     display: flex;
     list-style: none;
@@ -87,8 +93,6 @@ body {
     width: 100%;
 }
 
-/* Dropdown */
-
 .dropdown-menu {
     position: absolute;
     top: 42px;
@@ -125,8 +129,6 @@ body {
     padding-left: 28px;
 }
 
-/* Search */
-
 .search-boox {
     display: flex;
     align-items: center;
@@ -153,8 +155,6 @@ body {
     width: 200px;
     font-size: 15px;
 }
-
-/* Buttons */
 
 .nav-buttons {
     display: flex;
